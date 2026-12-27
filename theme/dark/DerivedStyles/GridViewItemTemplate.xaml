@@ -23,13 +23,10 @@
                                 </Grid.OpacityMask>
                                 <Border x:Name="CoverFrame" Background="#1a1030" CornerRadius="10">
                                     <Grid>
-                                        <!-- 模糊铺底：非标准封面自适应 -->
+                                        <!-- 铺底：非标准封面自适应（压暗叠底，不用逐项 BlurEffect 省渲染开销） -->
                                         <Image Stretch="UniformToFill" RenderOptions.BitmapScalingMode="Fant"
-                                               Source="{Binding Source, ElementName=PART_ImageCover}">
-                                            <Image.Effect>
-                                                <BlurEffect Radius="14" />
-                                            </Image.Effect>
-                                        </Image>
+                                               Opacity="0.5"
+                                               Source="{Binding Source, ElementName=PART_ImageCover}" />
                                         <Image x:Name="PART_ImageCover"
                                                RenderOptions.BitmapScalingMode="Fant" StretchDirection="Both"
                                                HorizontalAlignment="Center" VerticalAlignment="Center"

@@ -25,19 +25,14 @@
     <Color x:Key="WhiteColor">#FFFFFFFF</Color>
     <Color x:Key="SnowColor">#FFFaf9f6</Color>
     <Color x:Key="BackgroundToneColor">#FF1d1d1e</Color>
-    <Color x:Key="ForegroundColor">#FFF1f1f4</Color>
     <Color x:Key="MutedColor">#FF8b8b90</Color>
     <Color x:Key="AccentColor">#FF2ed10f</Color>
     <Color x:Key="SuccessColor">#FF9353d3</Color>
     <Color x:Key="WarningColor">#FFf5a524</Color>
     <Color x:Key="DangerColor">#FFf31260</Color>
-    <Color x:Key="InfoColor">#FF006fee</Color>
     <!-- 游玩状态点：Playing 绿（语义色 success 绿 #17c964） -->
     <Color x:Key="PlayingColor">#FF17c964</Color>
     <Color x:Key="BorderColor">#FF35353a</Color>
-    <Color x:Key="SurfaceColor">#FF262629</Color>
-    <Color x:Key="SurfaceSecondaryColor">#FF2b2b2d</Color>
-    <Color x:Key="SurfaceTertiaryColor">#FF353537</Color>
 
     <!-- 兼容 Playnite 默认主题资源键（语义映射到 Atelier 令牌） -->
     <Color x:Key="TextColor">#FFF1f1f4</Color>
@@ -65,31 +60,27 @@
     <SolidColorBrush x:Key="SuccessBrush" Color="{DynamicResource SuccessColor}" />
     <SolidColorBrush x:Key="WarningBrush" Color="{DynamicResource WarningColor}" />
     <SolidColorBrush x:Key="DangerBrush" Color="{DynamicResource DangerColor}" />
-    <SolidColorBrush x:Key="InfoBrush" Color="{DynamicResource InfoColor}" />
     <SolidColorBrush x:Key="PlayingBrush" Color="{DynamicResource PlayingColor}" />
 
-    <!-- 玻璃拟态令牌（纯 XAML 用半透明填充 + 背景模糊层近似 backdrop-filter） -->
+    <!-- 半透明色块令牌（无模糊 / 采样，仅颜色 + 透明度） -->
     <SolidColorBrush x:Key="GlassBrush" Color="#9E303034" />
     <SolidColorBrush x:Key="GlassStrongBrush" Color="#E8323236" />
     <SolidColorBrush x:Key="GlassSoftBrush" Color="#6B303034" />
-    <!-- Drawer 面板专用：比 GlassStrongBrush 更透，让背后的模糊/提亮层透出来 -->
     <!-- Drawer 静态磨砂底：预生成细颗粒纹理，无实时采样/模糊，平铺填充 -->
     <ImageBrush x:Key="DrawerGlassBrush" ImageSource="{ThemeFile 'Images/frost_noise.png'}"
                 TileMode="Tile" ViewportUnits="Absolute" Viewport="0,0,160,160" Stretch="None" />
     <!-- 主视图/列表面板卡片：分离式圆角面板底色与细描边 -->
     <SolidColorBrush x:Key="MainPaneBrush" Color="#CC26262A" />
     <SolidColorBrush x:Key="MainPaneStrokeBrush" Color="#26FFFFFF" />
-    <SolidColorBrush x:Key="GlassInsetBrush" Color="#4d222226" />
     <SolidColorBrush x:Key="GlassStrokeBrush" Color="#47FFFFFF" />
     <SolidColorBrush x:Key="GlassHighlightBrush" Color="#47FFFFFF" />
     <!-- Hero 状态胶囊：比普通玻璃更亮更透，配 28% 白高光描边 -->
     <SolidColorBrush x:Key="ChipGlassBrush" Color="#8C3c3c42" />
-    <!-- 游玩栏：半透明毛玻璃底（比 GlassStrongBrush 更透，透出下方 Hero / 内容） -->
+    <!-- 游玩栏：半透明底（比 GlassStrongBrush 更透，透出下方 Hero / 内容） -->
     <SolidColorBrush x:Key="PlayBarGlassBrush" Color="#E036363C" />
     <SolidColorBrush x:Key="HairlineBrush" Color="#1F303034" />
     <SolidColorBrush x:Key="ListSelectedBrush" Color="#CC273b26" />
     <SolidColorBrush x:Key="ListSelectedBorderBrush" Color="#472ed10f" />
-    <SolidColorBrush x:Key="HeroScrimBrush" Color="#00000000" />
     <SolidColorBrush x:Key="DrawerScrimBrush" Color="#7A000000" />
     <SolidColorBrush x:Key="FilterDrawerScrimBrush" Color="#59000000" />
     <SolidColorBrush x:Key="GridDrawerScrimBrush" Color="#7A000000" />
@@ -128,8 +119,5 @@
         <GradientStop Color="#00262629" Offset="0.7"/>
     </LinearGradientBrush>
 
-    <LinearGradientBrush x:Key="WindowBackgourndBrush" StartPoint="0.5,-0.2" EndPoint="0.4,1" >
-        <GradientStop Color="#FF1d1d1e" Offset="0"/>
-        <GradientStop Color="#FF1d1d1e" Offset="1"/>
-    </LinearGradientBrush>
+    <SolidColorBrush x:Key="WindowBackgourndBrush" Color="#FF1d1d1e" />
 </ResourceDictionary>

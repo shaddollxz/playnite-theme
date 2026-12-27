@@ -77,6 +77,10 @@ PowerShell 写法：
 
 - [`.agents/skills/playnite-theme-authoring/`](.agents/skills/playnite-theme-authoring/SKILL.md)：通用的 Playnite 主题开发指南（技术栈、工程结构、PART\_ 契约、Toolbox 命令、排障速查）。
 
+## 许可
+
+本项目采用 [MIT License](LICENSE) 许可（© 2026 shaddollxz）。
+
 ## 致谢
 
 - [Playnite](https://playnite.link/) 与 Toolbox（Josef Nemec）

@@ -40,12 +40,6 @@
                                     <Grid x:Name="HeroStage">
                                         <Viewbox Stretch="Uniform" VerticalAlignment="Top" ClipToBounds="True">
                                             <Grid Width="1920" Height="620" Background="#140d24" ClipToBounds="True">
-                                                <Image Stretch="UniformToFill" RenderOptions.BitmapScalingMode="Fant"
-                                                       Source="{Binding Source, ElementName=PART_ImageBackground}">
-                                                    <Image.Effect>
-                                                        <BlurEffect Radius="36" />
-                                                    </Image.Effect>
-                                                </Image>
                                                 <Border Background="#99000000" />
                                                 <FadeImage x:Name="PART_ImageBackground" Stretch="UniformToFill"
                                                            HorizontalAlignment="Stretch" VerticalAlignment="Stretch"
