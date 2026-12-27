@@ -1,0 +1,81 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+                    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+                    mc:Ignorable="d">
+
+    <Style TargetType="{x:Type LibraryGridView}">
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type LibraryGridView}">
+                    <Grid d:DesignWidth="1280" d:DesignHeight="960"
+                          d:DataContext="{x:Static DesignMainViewModel.DesignIntance}">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="*" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+
+                        <!-- 封面墙：始终全宽 -->
+                        <ExtendedListBox x:Name="PART_ListGames" Padding="12"
+                                         ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                                         ScrollViewer.PanningMode="VerticalOnly"
+                                         ItemContainerStyle="{DynamicResource GridViewItemStyle}"
+                                         BorderThickness="0" Background="Transparent">
+                            <ExtendedListBox.ItemTemplate>
+                                <DataTemplate>
+                                    <GameListItem Style="{StaticResource GridViewItemTemplate}" />
+                                </DataTemplate>
+                            </ExtendedListBox.ItemTemplate>
+                            <ExtendedListBox.GroupStyle>
+                                <GroupStyle ContainerStyle="{StaticResource GridViewGroupStyle}" />
+                            </ExtendedListBox.GroupStyle>
+                        </ExtendedListBox>
+
+                        <TextBlock FontSize="{StaticResource FontSizeLarge}" Margin="0,40,0,0" Grid.Row="0"
+                                   Text="{DynamicResource LOCNoItemsFound}" TextWrapping="Wrap"
+                                   TextAlignment="Center" HorizontalAlignment="Center">
+                            <TextBlock.Style>
+                                <Style TargetType="TextBlock" BasedOn="{StaticResource BaseTextBlockStyle}">
+                                    <Setter Property="Visibility" Value="Collapsed" />
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding Items.Count, ElementName=PART_ListGames, Mode=OneWay}" Value="0">
+                                            <Setter Property="Visibility" Value="Visible" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
+
+                        <StackPanel Margin="12" Orientation="Horizontal" Grid.Row="1">
+                            <Label Content="{DynamicResource LOCZoomLabel}" Margin="10,0,10,0"
+                                   Foreground="{DynamicResource MutedBrush}" />
+                            <SliderWithPopup x:Name="PART_SliderZoom" />
+                        </StackPanel>
+
+                        <!-- 点击外部关闭 Drawer：常驻透明黑，无 hover -->
+                        <Button Grid.RowSpan="2" Panel.ZIndex="5" Style="{DynamicResource DrawerScrimButton}"
+                                Command="{MainViewModel CloseGameSideBarCommand}"
+                                Visibility="{Settings GridViewSideBarVisible}" />
+
+                        <!-- 详情 Drawer：静态磨砂面板，叠加不占宽，宽度加大 -->
+                        <GridViewGameOverview x:Name="PART_ControlGameView"
+                                              Grid.RowSpan="2" Panel.ZIndex="10"
+                                              Width="{Settings GrdiDetailsWitdh}" MinWidth="440"
+                                              HorizontalAlignment="Right"
+                                              Visibility="{Settings GridViewSideBarVisible}">
+                            <GridViewGameOverview.Style>
+                                <Style TargetType="GridViewGameOverview" BasedOn="{StaticResource {x:Type GridViewGameOverview}}">
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Settings GridViewDetailsPosition}" Value="Left">
+                                            <Setter Property="HorizontalAlignment" Value="Left" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </GridViewGameOverview.Style>
+                        </GridViewGameOverview>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+</ResourceDictionary>
